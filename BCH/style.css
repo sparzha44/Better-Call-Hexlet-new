@@ -1,0 +1,356 @@
+/* Общие настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white; /* Изменяем цвет фона на белый */
+    color: black; /* Чтобы текст стал читаемым */
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Оставляем тень */
+}
+
+.logo {
+    width: 264px; /* Размер логотипа */
+    height: auto;
+}
+
+.header__left,
+.header__right {
+    display: flex;
+    align-items: center;
+}
+
+.header__link {
+    text-decoration: none;
+    color: black;
+    margin-left: 1rem;
+    transition: all 0.3s ease-in-out;
+    font-size: 20px;
+}
+
+.header__link:hover {
+    color: blue;
+}
+
+.main {
+    display: flex;
+    justify-content: space-between; /* Расстояние между содержанием и изображением */
+    align-items: flex-start; /* Начало позиций сверху */
+    max-width: 1200px; /* Максимальная ширина блока */
+    margin: 0 auto; /* Центрирование по горизонтали */
+    padding: 2rem; /* Отступы */
+}
+
+.content {
+    display: flex;
+    flex-direction: column; /* Вертикальное размещение элементов */
+    align-items: flex-start; /* Привяжем элементы к началу строки */
+}
+
+.main h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.main p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.main button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.main button:hover {
+    background-color: #0056b3;
+}
+
+.main img {
+    max-width: 60%; /* Изображение занимает максимум 40% от общей ширины */
+    object-fit: cover; /* Поддержка пропорций изображения */
+    border-radius: 10px; /* Округлые углы */
+}
+
+@media (max-width: 768px) { /* Настройки для мобильного устройства */
+    .main {
+        flex-direction: column; /* Переводим всё в столбец */
+        text-align: center; /* Центральное выравнивание */
+    }
+
+    .content {
+        width: 100%; /* Берёт всю ширину */
+    }
+
+    .main img {
+        max-width: 100%;
+        margin-top: 2rem;
+    }
+}
+
+.main__two {
+    display: flex;
+    flex-direction: column; /* Расположение элементов сверху вниз */
+    align-items: center; /* Центровка элементов по горизонтали */
+    text-align: center; /* Центральный текст */
+    max-width: 1200px; /* Максимальная ширина блока */
+    margin: 0 auto; /* Горизонтальное центрирование */
+    padding: 2rem; /* Внутренние отступы */
+    background-color: #fff; /* Светлый фон */
+    position: relative; /* Позиция относительная для изображений */
+}
+
+.main__two img {
+    max-width: 100%; /* Картинка должна занимать всю ширину блока */
+    height: auto; /* Пропорциональное масштабирование */
+    object-fit: contain; /* Сохранять соотношение сторон */
+    margin-bottom: 2rem; /* Небольшой отступ внизу изображения */
+}
+
+.main__two h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.main__two h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.main__two p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.main__three {
+    max-width: 1200px; /* максимальная ширина */
+    margin: 0 auto; /* центрируем по горизонтали */
+    padding: 2rem; /* внутренний отступ */
+    background-color: #ffffff; /* светлый фон */
+    text-align: center; /* центральный текст */
+}
+
+/* Заголовок и текст перед карточками */
+.main__three h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.main__three p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* Контейнер с карточками */
+.mt__boxes {
+    display: grid; /* используем сетку */
+    gap: 2rem; /* промежуток между карточками */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* делаем карточки равной ширины */
+    justify-items: stretch; /* растягиваем карточки по ширине */
+}
+
+/* Одна отдельная карточка */
+.mt__box {
+    background-color: #fafafa; /* легкий серый фон */
+    border-radius: 10px; /* скругление краев */
+    overflow: hidden; /* скрываем лишнее содержимое */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* легкая тень */
+    display: flex; /* внутрикарточная композиция */
+    flex-direction: column; /* вертикально организованные элементы */
+    align-items: center; /* выравнивание по центру */
+    text-align: center; /* текст по центру */
+    padding: 1.5rem; /* внутреннее пространство */
+}
+
+/* Миниатюра изображения */
+.mt__box img {
+    width: 100%; /* полная ширина изображения */
+    height: auto; /* автоматическое изменение высоты */
+    object-fit: cover; /* сохраняем пропорции */
+    margin-bottom: 1rem; /* небольшой отступ */
+}
+
+/* Заголовок карточки */
+.mt__box h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+/* Текст описания */
+.mt__box p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #666;
+}
+
+.main__four {
+    max-width: 1200px; /* ограниченная ширина */
+    margin: 0 auto; /* центрирование */
+    padding: 2rem; /* внутренняя рамка */
+    background-color: #ffffff; /* светлый фон */
+    text-align: center; /* централизованный текст */
+}
+
+/* Главный заголовок */
+.main__four h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+/* Общий блок с отзывами */
+.reviews__up, .reviews__down {
+    display: flex; /* сетка для карточек */
+    justify-content: space-between; /* распределение свободного места */
+    margin-bottom: 2rem; /* небольшой интервал между строками */
+}
+
+/* Отдельная карточка отзыва */
+.review__content {
+    background-color: #fafafa; /* приятный оттенок серого */
+    border-radius: 10px; /* закругления */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* лёгкая тень */
+    padding: 1.5rem; /* внутренние отступы */
+    max-width: calc(50% - 1rem); /* каждое окно займёт половину доступной ширины */
+    text-align: left; /* выравнивание текста влево */
+}
+
+/* Фотография аватара */
+.avatar {
+    width: 60px; /* фиксированная ширина */
+    height: 60px; /* высота соответствует ширине */
+    border-radius: 50%; /* круглая форма */
+    float: left; /* фотография расположена слева */
+    margin-right: 1rem; /* немного отступа справа */
+}
+
+/* Имя автора отзыва */
+.name {
+    font-weight: bold; /* жирный шрифт */
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+/* Само тело отзыва */
+.review {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Основное объявление */
+.main__five {
+    background-color: #fff; /* Белый фон объявления */
+    padding: 2rem; /* Внутренние отступы */
+    max-width: 1200px; /* Ограниченная ширина */
+    margin: 0 auto; /* Горизонтальное центрирование */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Лёгкая тень */
+    border-radius: 10px; /* Мягкий эффект рамки */
+    text-align: center; /* Центрированный текст */
+}
+
+/* Большой заголовок */
+.main__five h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+/* Информационный текст */
+.main__five p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* Красивая кнопка */
+.main__five button {
+    background-color: #007bff; /* Ярко-голубой цвет */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease; /* Плавный переход цвета */
+}
+
+/* Эффект при наведении */
+.main__five button:hover {
+    background-color: #0056b3; /* Темнеет при наведении */
+}
+
+/* Общий стиль футера */
+footer {
+    display: flex; /* Используем Flexbox для простого разделения на зоны */
+    justify-content: space-between; /* Равнораспределённое пространство между зонами */
+    background-color: #333; /* Темный фон */
+    color: #fff; /* Белый текст */
+    padding: 2rem; /* Внутренние отступы */
+}
+
+/* Контактные данные */
+.left__footer p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+}
+
+/* Навигационные ссылки */
+.center__footer a {
+    color: #fff; /* Белая ссылка */
+    text-decoration: none; /* Без подчеркивания */
+    margin-right: 1rem; /* Интервал между ссылками */
+    transition: color 0.3s ease; /* Плавный переход цвета */
+}
+
+.center__footer a:hover {
+    color: #ccc; /* Осветляем ссылку при наведении */
+}
+
+/* Юридическая информация */
+.right__footer p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+}
+
+/* Стилизация H2-заголовка */
+.center__footer h2 {
+    font-size: 24px;
+    margin-bottom: 1rem;
+}
